@@ -1,53 +1,595 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title></title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Cyberpunk résumé and portfolio">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect fill='%230d0221' width='16' height='16'/%3E%3Crect fill='%2319f0ff' x='4' y='4' width='8' height='8'/%3E%3C/svg%3E">
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0221;
+      --surface: #150535;
+      --border: #3a1c71;
+      --text: #e6e1f5;
+      --muted: #9b8ec4;
+      --pink: #ff2a8a;
+      --cyan: #19f0ff;
+      --yellow: #ffe14a;
+      --btn-ink: #0d0221;
+      --scan: rgba(0, 0, 0, 0.18);
+      --font-display: "Chakra Petch", "Arial Narrow", "Segoe UI", sans-serif;
+      --font-body: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+      --cut: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      --header-h: 3.6rem;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f3eefc;
+        --surface: #ebe3f8;
+        --border: #6b4aa8;
+        --text: #1a0a33;
+        --muted: #4a3d6b;
+        --pink: #b01068;
+        --cyan: #006070;
+        --yellow: #6e5800;
+        --btn-ink: #ffffff;
+        --scan: rgba(58, 28, 113, 0.08);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    body::after {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 2px,
+        var(--scan) 2px 3px
+      );
+    }
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 3px;
+    }
+    a { color: var(--cyan); }
+    img { max-width: 100%; }
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -3rem;
+      z-index: 50;
+      background: var(--yellow);
+      color: var(--btn-ink);
+      padding: 0.4rem 0.7rem;
+    }
+    .skip:focus { top: 0.5rem; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      max-width: 1080px;
+      margin: 0 auto;
+      min-height: var(--header-h);
+      padding: 0.55rem 1rem;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 46%;
+    }
+    .logo span { color: var(--pink); }
+    #nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.35rem 0.85rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    #nav-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      padding: 0.15rem 0.1rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+    }
+    #nav-list a:hover { color: var(--cyan); }
+    main { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    section { padding: 2.2rem 0 0.4rem; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+    h2 {
+      margin: 0 0 1.1rem;
+      color: var(--cyan);
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+    }
+    h2::before { content: "> "; color: var(--pink); }
+    .hero { padding-top: 1.4rem; }
+    .term {
+      margin: 0 0 0.85rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .term b { color: var(--cyan); font-weight: 500; }
+    .glitch {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 4.2rem);
+      letter-spacing: 0.02em;
+      overflow-wrap: anywhere;
+    }
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-t);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .glitch::before {
+      color: var(--pink);
+      clip-path: inset(0 0 50% 0);
+      transform: translate(-2px, 0);
+      animation: glitch-top 4.2s infinite;
+    }
+    .glitch::after {
+      color: var(--cyan);
+      clip-path: inset(50% 0 0 0);
+      transform: translate(2px, 0);
+      animation: glitch-bot 4.2s infinite;
+    }
+    @keyframes glitch-top {
+      0%, 88%, 100% { transform: translate(-2px, 0); }
+      90% { transform: translate(-5px, 1px); }
+      92% { transform: translate(3px, -1px); }
+      94% { transform: translate(-3px, 0); }
+    }
+    @keyframes glitch-bot {
+      0%, 88%, 100% { transform: translate(2px, 0); }
+      90% { transform: translate(5px, -1px); }
+      92% { transform: translate(-3px, 1px); }
+      94% { transform: translate(3px, 0); }
+    }
+    .role {
+      margin: 0.55rem 0 0.8rem;
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+    }
+    .bio { max-width: 62ch; margin: 0 0 1.3rem; color: var(--text); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.6rem;
+      padding: 0.55rem 1.05rem;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      clip-path: var(--cut);
+    }
+    .btn-fill { color: var(--btn-ink); }
+    .btn-fill::before { background: var(--pink); }
+    .btn-line { color: var(--cyan); }
+    .btn-line::before { background: var(--cyan); }
+    .btn-line::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      z-index: -1;
+      background: var(--bg);
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 1rem;
+    }
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.95rem 1rem 1.05rem;
+      clip-path: var(--cut);
+    }
+    .skill-group h3 {
+      margin: 0 0 0.7rem;
+      color: var(--yellow);
+      font-size: 1rem;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.18rem 0.5rem;
+      font-size: 0.8rem;
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    }
+    .timeline { display: grid; gap: 1.25rem; }
+    .job {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr;
+      gap: 0.85rem 1.1rem;
+      position: relative;
+      padding: 0 0 0.2rem 1.15rem;
+      border-left: 2px solid var(--pink);
+    }
+    .job::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 0.35rem;
+      width: 8px;
+      height: 8px;
+      background: var(--cyan);
+    }
+    .dates { color: var(--muted); font-size: 0.82rem; }
+    .job h3 { margin: 0; font-size: 1.05rem; }
+    .company { margin: 0.15rem 0 0.45rem; color: var(--cyan); }
+    .job ul { margin: 0; padding-left: 1.1rem; }
+    .job li { margin: 0.2rem 0; }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 1rem;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1rem 1.05rem 1.1rem;
+      clip-path: var(--cut);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pink);
+    }
+    .card h3 { margin: 0; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .card .chips { margin-top: auto; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .edu { display: grid; gap: 0.9rem; }
+    .edu article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+      clip-path: var(--cut);
+    }
+    .edu h3 { margin: 0; font-size: 1.02rem; }
+    .edu p { margin: 0.25rem 0 0; color: var(--muted); }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 0.7rem 1.1rem; align-items: center; }
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      padding: 1.1rem 1rem 1.4rem;
+      font-size: 0.82rem;
+    }
+    @media (max-width: 720px) {
+      html { scroll-padding-top: 8.25rem; }
+      .job { grid-template-columns: 1fr; gap: 0.25rem; }
+      nav { align-items: flex-start; flex-wrap: wrap; }
+      .logo { max-width: 100%; }
+      #nav-list { width: 100%; justify-content: flex-start; }
+    }
+    @media (max-width: 360px) {
+      body { font-size: 0.9rem; }
+      main, nav { padding-left: 0.7rem; padding-right: 0.7rem; }
+      .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .glitch::before, .glitch::after { transform: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
 </head>
-<body>
-    <header class="container">
-        <h1>World</h1>
-        <h2>
-          <p class="animate-arrow">&darr;
-          </p>
-        </h2>
-      </header>
-      <section class="scroll-container">
-        <div class="scroll-element js-scroll fade-in">
-            <p>We are an upcoming Gaming Organization whos priority will be to give you the most premeier Esports content.</p>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Primary">
+      <a class="logo" id="logo" href="#top"><span>//</span> <span id="logo-text"></span></a>
+      <ul id="nav-list"></ul>
+    </nav>
+  </header>
+  <main id="main"></main>
+  <footer>
+    <p>© <span id="year"></span> <span id="footer-name"></span></p>
+  </footer>
+  <script>
+    /* EDIT THIS BLOCK ONLY */
+    const DATA = {
+      name: "Mckeen Doe II",
+      bio: "Aspiring software engineer and game developer who loves to code and create things.",
+      email: "Doegolo@gmail.com",
+      resumeUrl: "#", // [URL or #]
+      socials: [
+        { label: "GitHub", href: "https://github.com/KeenDoe" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/mckeen-doe-ii-7676b1226/" },
+        { label: "YouTube", href: "https://www.youtube.com/@keendoe" }
+      ],
+      skills: [
+        { group: "Languages", items: ["JavaScript", "C++", "Python", "SQL"] },
+        { group: "Frontend", items: ["HTML", "CSS", "React", "Accessibility", "Tailwind"] },
+        { group: "Backend & Cloud", items: ["Node.js", "PostgreSQL",] }
+      ],
+      experience: [
+        {
+          role: "Senior Engineer",
+          company: "Example Corp",
+          dates: "2023 — Present",
+          bullets: [
+            "Led delivery of a customer-facing platform used by internal teams.",
+            "Cut page-load time by simplifying the render path and caching.",
+            "Mentored two engineers and ran weekly design reviews."
+          ]
+        },
+        {
+          role: "Software Engineer",
+          company: "Northwind Labs",
+          dates: "2020 — 2023",
+          bullets: [
+            "Shipped APIs and dashboards for billing and account management.",
+            "Wrote integration tests that caught regressions before release."
+          ]
+        }
+      ],
+      projects: [
+        {
+          title: "NFL Run vs. Pass ML Classifier",
+          description: "End-to-end NFL play-calling classifier trained on 104,579 pre-snap scrimmage plays (2023–2025 nflverse data) using a strict time-based split. Tuned HistGradientBoosting reached 72.57% accuracy and 0.7953 ROC-AUC on the unseen 2025 season (+15.5 pts over baseline), exported to a zero-backend interactive browser demo with 11 passing pytest checks.",
+          tags: ["Python", "scikit-learn", "HistGradientBoosting", "nflverse", "JavaScript"],
+          links: [
+            { label: "Source", href: "#" }, // paste GitHub repo URL
+            { label: "Demo", href: "#" } // paste live demo URL
+          ]
+        }
+      ],
+      education: [
+        {
+          school: "Western Governors University",
+          credential: "B.S. Computer Science",
+          dates: "In Progress",
+          detail: "Coursework in systems, networks, and human-computer interaction."
+        },
+        {
+          credential: "IBM Machine Learning Professional Certificate",
+          dates: "In Progress",
+          detail: "Machine learning in Python, data analysis and regression/classification to unsupervised learning, deep learning, and a recommender-system capstone."
+        }
+      ]
+    };
+    /* END EDIT BLOCK */
 
-        </div>
-        <div class="scroll-caption">
-                <p>EST. 2021</p>
-        </div>
-      </section>
-      <section class="scroll-container">
-        <div class="scroll-element js-scroll fade-in-bottom">
-            <p>With backing from our parent company Apple we plan to build an amazing Esports enviorment right in the city of Philadelphia.</p>
-        </div>
-        <div class="scroll-caption">
-          In 2021 Apple granted World a 10 million dollar yearly budget for the nest 5 years.
-        </div>
-      </section>
-      <section class="scroll-container">
-        <div class="scroll-element js-scroll slide-left">
-            We plan to have teams competing in games like Valorant, League or Legends, Call of Duty, Overwatch and many many more.
-        </div>
-        <div class="scroll-caption">
-          Player signings will be announced soon.
-        </div>
-      </section>
-      <section class="scroll-container">
-        <div class="scroll-element js-scroll slide-right">
-            <a href="">Contact us here</a>
-        </div>
-        <div class="scroll-caption">
-          More Info Coming Soon!
-        </div>
-      </section>
-      <script src="script.js"></script>
+    (function () {
+      const main = document.getElementById("main");
+      const navList = document.getElementById("nav-list");
+
+      function filled(value) {
+        if (Array.isArray(value)) return value.length > 0;
+        return Boolean(value && String(value).trim());
+      }
+
+      function isHttp(href) {
+        return /^https?:\/\//i.test(href || "");
+      }
+
+      function make(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = text;
+        return node;
+      }
+
+      function makeLink(href, label, className) {
+        const a = make("a", className, label);
+        const raw = href || "#";
+        a.setAttribute("href", raw);
+        if (isHttp(raw)) {
+          a.target = "_blank";
+          a.rel = "noopener";
+        }
+        return a;
+      }
+
+      function addNav(id, label) {
+        const li = document.createElement("li");
+        const a = make("a", "", label);
+        a.href = "#" + id;
+        li.appendChild(a);
+        navList.appendChild(li);
+      }
+
+      function section(id, title) {
+        const sec = make("section");
+        sec.id = id;
+        sec.appendChild(make("h2", "", title));
+        return sec;
+      }
+
+      function chips(items) {
+        const wrap = make("div", "chips");
+        (items || []).forEach(function (item) {
+          wrap.appendChild(make("span", "chip", item));
+        });
+        return wrap;
+      }
+
+      document.title = filled(DATA.role) ? DATA.name + " · " + DATA.role : DATA.name;
+      document.getElementById("logo-text").textContent = DATA.name;
+      document.getElementById("footer-name").textContent = DATA.name;
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+
+      const hero = make("section", "hero");
+      hero.id = "hero";
+      const term = make("p", "term");
+      term.appendChild(document.createTextNode("user@net:~$ "));
+      term.appendChild(make("b", "", "whoami"));
+      hero.appendChild(term);
+
+      const name = make("h1", "glitch", DATA.name);
+      name.setAttribute("data-t", DATA.name);
+      hero.appendChild(name);
+      if (filled(DATA.role)) hero.appendChild(make("p", "role", DATA.role));
+      if (filled(DATA.bio)) hero.appendChild(make("p", "bio", DATA.bio));
+
+      const actions = make("div", "actions");
+      if (filled(DATA.email)) {
+        actions.appendChild(makeLink("mailto:" + DATA.email, "Contact me", "btn btn-fill"));
+      }
+      actions.appendChild(makeLink(DATA.resumeUrl || "#", "Download résumé", "btn btn-line"));
+      hero.appendChild(actions);
+      main.appendChild(hero);
+
+      if (filled(DATA.skills)) {
+        addNav("skills", "Skills");
+        const sec = section("skills", "Skills");
+        const grid = make("div", "skills");
+        DATA.skills.forEach(function (group) {
+          if (!filled(group.items)) return;
+          const article = make("article", "skill-group");
+          article.appendChild(make("h3", "", group.group));
+          article.appendChild(chips(group.items));
+          grid.appendChild(article);
+        });
+        if (grid.childNodes.length) {
+          sec.appendChild(grid);
+          main.appendChild(sec);
+        } else {
+          navList.removeChild(navList.lastChild);
+        }
+      }
+
+      if (filled(DATA.experience)) {
+        addNav("experience", "Experience");
+        const sec = section("experience", "Experience");
+        const timeline = make("div", "timeline");
+        DATA.experience.forEach(function (job) {
+          const article = make("article", "job");
+          article.appendChild(make("p", "dates", job.dates || ""));
+          const body = make("div");
+          body.appendChild(make("h3", "", job.role || ""));
+          body.appendChild(make("p", "company", job.company || ""));
+          if (filled(job.bullets)) {
+            const ul = document.createElement("ul");
+            job.bullets.forEach(function (bullet) {
+              ul.appendChild(make("li", "", bullet));
+            });
+            body.appendChild(ul);
+          }
+          article.appendChild(body);
+          timeline.appendChild(article);
+        });
+        sec.appendChild(timeline);
+        main.appendChild(sec);
+      }
+
+      if (filled(DATA.projects)) {
+        addNav("projects", "Projects");
+        const sec = section("projects", "Projects");
+        const grid = make("div", "projects");
+        DATA.projects.forEach(function (project) {
+          const card = make("article", "card");
+          card.appendChild(make("h3", "", project.title || ""));
+          if (filled(project.description)) card.appendChild(make("p", "", project.description));
+          if (filled(project.tags)) card.appendChild(chips(project.tags));
+          if (filled(project.links)) {
+            const row = make("div", "card-links");
+            project.links.forEach(function (item) {
+              row.appendChild(makeLink(item.href, item.label));
+            });
+            card.appendChild(row);
+          }
+          grid.appendChild(card);
+        });
+        sec.appendChild(grid);
+        main.appendChild(sec);
+      }
+
+      if (filled(DATA.education)) {
+        addNav("education", "Education");
+        const sec = section("education", "Education");
+        const list = make("div", "edu");
+        DATA.education.forEach(function (item) {
+          const article = document.createElement("article");
+          article.appendChild(make("h3", "", item.credential || item.school || ""));
+          const meta = [item.school, item.dates].filter(filled).join(" · ");
+          if (meta) article.appendChild(make("p", "", meta));
+          if (filled(item.detail)) article.appendChild(make("p", "", item.detail));
+          list.appendChild(article);
+        });
+        sec.appendChild(list);
+        main.appendChild(sec);
+      }
+
+      if (filled(DATA.email) || filled(DATA.socials)) {
+        addNav("contact", "Contact");
+        const sec = section("contact", "Contact");
+        const row = make("div", "contact-row");
+        if (filled(DATA.email)) row.appendChild(makeLink("mailto:" + DATA.email, DATA.email));
+        (DATA.socials || []).forEach(function (item) {
+          row.appendChild(makeLink(item.href, item.label));
+        });
+        sec.appendChild(row);
+        main.appendChild(sec);
+      }
+    })();
+  </script>
 </body>
 </html>
