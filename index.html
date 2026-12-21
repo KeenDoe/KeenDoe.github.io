@@ -232,7 +232,7 @@
     .btn:hover { filter: brightness(1.08); }
     .skills {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1rem;
     }
     .skill-group {
@@ -317,12 +317,16 @@
       padding: 1.1rem 1rem 1.4rem;
       font-size: 0.82rem;
     }
+    @media (max-width: 980px) {
+      .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 720px) {
       html { scroll-padding-top: 8.25rem; }
       .job { grid-template-columns: 1fr; gap: 0.25rem; }
       nav { align-items: flex-start; flex-wrap: wrap; }
       .logo { max-width: 100%; }
       #nav-list { width: 100%; justify-content: flex-start; }
+      .skills { grid-template-columns: 1fr; }
     }
     @media (max-width: 360px) {
       body { font-size: 0.9rem; }
@@ -366,7 +370,8 @@
       skills: [
         { group: "Languages", items: ["JavaScript", "C++", "Python", "SQL"] },
         { group: "Frontend", items: ["HTML", "CSS", "React", "Tailwind"] },
-        { group: "Backend", items: ["Node.js", "PostgreSQL",] }
+        { group: "Backend", items: ["Node.js", "PostgreSQL",] },
+        { group: "Tools", items: ["Cursor", "Claude", "AI Agents for Workflows"] }
       ],
       
       projects: [
