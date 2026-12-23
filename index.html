@@ -20,7 +20,7 @@
       --cyan: #19f0ff;
       --yellow: #ffe14a;
       --btn-ink: #0d0221;
-      --scan: rgba(0, 0, 0, 0.18);
+      --scan: rgba(0, 0, 0, 0.07);
       --font-display: "Chakra Petch", "Arial Narrow", "Segoe UI", sans-serif;
       --font-body: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
       --cut: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
@@ -37,7 +37,7 @@
         --cyan: #006070;
         --yellow: #6e5800;
         --btn-ink: #ffffff;
-        --scan: rgba(58, 28, 113, 0.08);
+        --scan: rgba(58, 28, 113, 0.035);
       }
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -51,8 +51,8 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-body);
-      font-size: 0.95rem;
-      line-height: 1.55;
+      font-size: 1.05rem;
+      line-height: 1.65;
     }
     body::after {
       content: "";
@@ -251,7 +251,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       padding: 0.18rem 0.5rem;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
     }
     .timeline { display: grid; gap: 1.25rem; }
@@ -300,6 +300,52 @@
     .card p { margin: 0; color: var(--muted); }
     .card .chips { margin-top: auto; }
     .card-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .projects.featured { grid-template-columns: 1fr; gap: 1.25rem; }
+    .card.featured {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding: 1.1rem 1.15rem 1.2rem;
+    }
+    .card.featured .shot { width: 100%; max-width: 960px; margin: 0 auto; }
+    .card.featured:hover { transform: none; }
+    .shot {
+      display: block;
+      align-self: start;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      line-height: 0;
+    }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot:hover { border-color: var(--cyan); }
+    .card-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+    .card-lead, .card-side { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+    .card-side .chips { margin-top: 0; }
+    .card-body h3 { font-size: 1.2rem; }
+    .card .question {
+      margin: 0;
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+    .card .result { margin: 0; color: var(--text); }
+    .card .details {
+      margin: 0;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .card .details b { color: var(--cyan); font-weight: 500; }
+    .card.featured .chips { margin-top: auto; }
+    .card-links .btn { min-height: 2.4rem; padding: 0.45rem 0.95rem; font-size: 0.95rem; }
+    .card-links .text-link { align-self: center; }
     .edu { display: grid; gap: 0.9rem; }
     .edu article {
       background: var(--surface);
@@ -320,6 +366,9 @@
     @media (max-width: 980px) {
       .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    @media (max-width: 860px) {
+      .card-body { grid-template-columns: 1fr; }
+    }
     @media (max-width: 720px) {
       html { scroll-padding-top: 8.25rem; }
       .job { grid-template-columns: 1fr; gap: 0.25rem; }
@@ -329,7 +378,7 @@
       .skills { grid-template-columns: 1fr; }
     }
     @media (max-width: 360px) {
-      body { font-size: 0.9rem; }
+      body { font-size: 1rem; }
       main, nav { padding-left: 0.7rem; padding-right: 0.7rem; }
       .btn { width: 100%; }
     }
@@ -368,30 +417,38 @@
         { label: "YouTube", href: "https://www.youtube.com/@keendoe" }
       ],
       skills: [
-        { group: "Languages", items: ["JavaScript", "C++", "Python", "SQL"] },
-        { group: "Frontend", items: ["HTML", "CSS", "React", "Tailwind"] },
-        { group: "Backend", items: ["Node.js", "PostgreSQL",] },
-        { group: "Tools", items: ["Cursor", "Claude", "AI Agents for Workflows"] }
+        { group: "Data & ML", items: ["Python", "SQL", "scikit-learn"] },
+        { group: "Tools", items: ["Cursor", "Claude", "AI Agents for Workflows"] },
+        { group: "Languages", items: ["JavaScript", "C++"] },
+        { group: "Web", items: ["HTML", "CSS", "React", "Tailwind", "Node.js", "PostgreSQL"] }
       ],
       
       projects: [
         {
-          title: "NFL Run vs. Pass ML Classifier",
-          description: "End-to-end NFL play-calling classifier trained on 104,579 pre-snap scrimmage plays (2023–2025 nflverse data) using a strict time-based split. Tuned HistGradientBoosting reached 72.57% accuracy and 0.7953 ROC-AUC on the unseen 2025 season (+15.5 pts over baseline), exported to a zero-backend interactive browser demo with 11 passing pytest checks.",
+          title: "NFL Run vs. Pass Classifier",
+          question: "Can pre-snap information predict the play call?",
+          result: "I used 104,579 plays from 2023–2025 and held out the 2025 season for testing. The model classified 72.57% of those plays correctly, 15.5 percentage points above baseline, with a 0.7953 ROC-AUC.",
+          details: "Tuned HistGradientBoosting on 16 pre-snap features, trained on 2023–2024 and tested on the unseen 2025 season, then exported to a browser demo with no backend. Covered by 11 pytest checks.",
+          image: "assets/nfl-demo-preview.png",
+          imageAlt: "NFL Run vs. Pass Classifier demo: pre-snap situation controls on the left and a live pass prediction with top factors on the right",
           tags: ["Python", "scikit-learn", "HistGradientBoosting", "nflverse", "JavaScript"],
           links: [
-            { label: "Source", href: "https://github.com/KeenDoe/nfl-run-pass-classifier" },
-            { label: "Demo", href: "https://keendoe.github.io/projects/nfl-run-pass/" }
+            { label: "Try the demo", href: "https://keendoe.github.io/projects/nfl-run-pass/", style: "primary" },
+            { label: "View code", href: "https://github.com/KeenDoe/nfl-run-pass-classifier" }
           ]
         },
         {
           title: "NBA Player Archetype Explorer",
-          description: "Unsupervised clustering of 12,620 qualifying NBA player-seasons across 47 seasons (1979–80 through 2025–26) into 6 archetypes using K-Means (K=6, 0.1352 Silhouette, 2224.23 Calinski-Harabasz, 1.7590 Davies-Bouldin, 55.6% 2D PCA variance) on era-adjusted within-season z-scores, with a historical scatter map and a dedicated Statistical Twins Finder.",
+          question: "Which players had similar statistical profiles across different eras?",
+          result: "I grouped 12,620 NBA player-seasons across 47 seasons into six playing styles. Use the Statistical Twins Finder to compare two players and explore where the similarities end.",
+          details: "K-Means clustering on stats adjusted within each season (1979–80 to 2025–26), shown on an interactive map. Clustering metrics and methods are in the README.",
+          image: "assets/nba-demo-preview.png",
+          imageAlt: "NBA Player Archetype Explorer demo: a PCA cluster map of player-seasons colored by archetype, with Nikola Jokić 2025-26 selected",
           tags: ["Python", "scikit-learn", "K-Means", "PCA", "Unsupervised ML"],
           links: [
-            { label: "Source", href: "https://github.com/KeenDoe/nba-player-archetypes" },
-            { label: "Demo", href: "https://keendoe.github.io/projects/nba-archetypes/" },
-            { label: "Statistical Twins", href: "https://keendoe.github.io/projects/nba-archetypes/twins.html" }
+            { label: "Try the demo", href: "https://keendoe.github.io/projects/nba-archetypes/", style: "primary" },
+            { label: "View code", href: "https://github.com/KeenDoe/nba-player-archetypes" },
+            { label: "Try Statistical Twins", href: "https://keendoe.github.io/projects/nba-archetypes/twins.html", style: "text" }
           ]
         }
       ],
@@ -536,18 +593,55 @@
       if (filled(DATA.projects)) {
         addNav("projects", "Projects");
         const sec = section("projects", "Projects");
-        const grid = make("div", "projects");
+        const grid = make("div", "projects featured");
         DATA.projects.forEach(function (project) {
-          const card = make("article", "card");
-          card.appendChild(make("h3", "", project.title || ""));
-          if (filled(project.description)) card.appendChild(make("p", "", project.description));
-          if (filled(project.tags)) card.appendChild(chips(project.tags));
+          const isFeatured = filled(project.question) || filled(project.image);
+          const card = make("article", isFeatured ? "card featured" : "card");
+          const demoLink = (project.links || []).filter(function (item) { return item.style === "primary"; })[0];
+          if (filled(project.image)) {
+            const shot = make(demoLink ? "a" : "div", "shot");
+            if (demoLink) {
+              shot.href = demoLink.href;
+              shot.target = "_blank";
+              shot.rel = "noopener";
+              shot.setAttribute("aria-label", (project.title || "Project") + ": try the demo");
+            }
+            const img = document.createElement("img");
+            img.src = project.image;
+            img.alt = project.imageAlt || "";
+            img.width = 1280;
+            img.height = 800;
+            img.loading = "eager";
+            img.decoding = "async";
+            shot.appendChild(img);
+            card.appendChild(shot);
+          }
+          const body = isFeatured ? make("div", "card-body") : card;
+          const lead = isFeatured ? make("div", "card-lead") : body;
+          const side = isFeatured ? make("div", "card-side") : body;
+          lead.appendChild(make("h3", "", project.title || ""));
+          if (filled(project.question)) lead.appendChild(make("p", "question", project.question));
+          if (filled(project.result)) lead.appendChild(make("p", "result", project.result));
+          if (filled(project.description)) lead.appendChild(make("p", "", project.description));
+          if (filled(project.details)) {
+            const det = make("p", "details");
+            det.appendChild(make("b", "", "How it works: "));
+            det.appendChild(document.createTextNode(project.details));
+            side.appendChild(det);
+          }
+          if (filled(project.tags)) side.appendChild(chips(project.tags));
           if (filled(project.links)) {
             const row = make("div", "card-links");
             project.links.forEach(function (item) {
-              row.appendChild(makeLink(item.href, item.label));
+              const cls = item.style === "primary" ? "btn btn-fill" : item.style === "text" ? "text-link" : "btn btn-line";
+              row.appendChild(makeLink(item.href, item.label, cls));
             });
-            card.appendChild(row);
+            side.appendChild(row);
+          }
+          if (isFeatured) {
+            body.appendChild(lead);
+            body.appendChild(side);
+            card.appendChild(body);
           }
           grid.appendChild(card);
         });
